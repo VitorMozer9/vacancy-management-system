@@ -20,10 +20,11 @@ public class SecurityConfig {
     @Autowired
     private SecurityCandidateFIlter securityCandidateFIlter;
 
-    private static final String[] SWAGGER_UI = {
+    private static final String[] PERMIT_ALL_LIST = {
         "/swagger-ui/**",
         "/v3/api-docs/**",
-        "/swagger-resources/**"
+        "/swagger-resources/**",
+        "/actuator/**"
     };
     
     @Bean
@@ -35,7 +36,7 @@ public class SecurityConfig {
                     .requestMatchers("/company/auth").permitAll()
                     .requestMatchers("/candidate/auth").permitAll()
                     .requestMatchers(("/candidate/job")).permitAll()
-                    .requestMatchers(SWAGGER_UI).permitAll();
+                    .requestMatchers(PERMIT_ALL_LIST).permitAll();
                 auth.anyRequest().authenticated();  
 
             })
