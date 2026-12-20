@@ -42,9 +42,7 @@ public class SecurityConfig {
             })
             .addFilterBefore(securityCandidateFIlter, BasicAuthenticationFilter.class)
             .addFilterBefore(securityCompanyFilter, BasicAuthenticationFilter.class);
-            
-
-            
+                
         return http.build();
     }
 
